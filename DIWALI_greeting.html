@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali Greetings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(45deg, #0c0c0c, #1a1a2e);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header {
+            margin: 30px 0;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff9933, #ffd700, #ffffff, #138808);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        .message {
+            font-size: 1.3em;
+            line-height: 1.6;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stickers-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .sticker {
+            width: 100px;
+            height: 100px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.7));
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out infinite;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .diyas-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .diya {
+            width: 60px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #ff9933, #cc6600);
+            border-radius: 50% 50% 40% 40%;
+            position: relative;
+            animation: flicker 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% {
+                opacity: 0.8;
+                box-shadow: 0 0 20px #ff9933;
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 30px #ffd700, 0 0 40px #ff9933;
+            }
+        }
+
+        .flame {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 30px;
+            background: radial-gradient(ellipse at center, #ffff00, #ff6600);
+            border-radius: 50% 50% 20% 20%;
+            animation: flameMove 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes flameMove {
+            0% {
+                transform: translateX(-50%) scale(1, 1);
+            }
+            100% {
+                transform: translateX(-50%) scale(1.1, 0.9);
+            }
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        /* Stagger animations for stickers */
+        .sticker:nth-child(1) { animation-delay: 0s; }
+        .sticker:nth-child(2) { animation-delay: 0.5s; }
+        .sticker:nth-child(3) { animation-delay: 1s; }
+        .sticker:nth-child(4) { animation-delay: 1.5s; }
+        .sticker:nth-child(5) { animation-delay: 2s; }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>✨ Happy Diwali! ✨</h1>
+        </div>
+
+        <div class="message">
+            <p>May the divine light of Diwali spread into your life, bringing peace, prosperity, happiness, and good health.</p>
+            <p>Wishing you and your family a very Happy Diwali filled with sweet moments and joyful memories!</p>
+        </div>
+
+        <div class="diyas-container">
+            <div class="diya">
+                <div class="flame"></div>
+            </div>
+            <div class="diya">
+                <div class="flame"></div>
+            </div>
+            <div class="diya">
+                <div class="flame"></div>
+            </div>
+        </div>
+
+        <div class="stickers-container">
+            <!-- Diya Stickers -->
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046783.png" alt="Diya" class="sticker">
+            <!-- Lamp -->
+            <img src="https://cdn-icons-png.flaticon.com/512/2933/2933989.png" alt="Lamp" class="sticker">
+            <!-- Fireworks -->
+            <img src="https://cdn-icons-png.flaticon.com/512/878/878831.png" alt="Fireworks" class="sticker">
+            <!-- Rangoli -->
+            <img src="https://cdn-icons-png.flaticon.com/512/2917/2917899.png" alt="Rangoli" class="sticker">
+            <!-- Sweets -->
+            <img src="https://cdn-icons-png.flaticon.com/512/3082/3082005.png" alt="Sweets" class="sticker">
+        </div>
+
+        <div class="footer">
+            <p>Share this greeting with your loved ones!</p>
+        </div>
+    </div>
+
+    <script>
+        // Create fireworks
+        function createFireworks() {
+            const fireworks = document.getElementById('fireworks');
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff9933', '#ffffff'];
+            
+            for (let i = 0; i < 50; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + 'vw';
+                firework.style.animationDelay = Math.random() * 2 + 's';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                fireworks.appendChild(firework);
+            }
+        }
+
+        // Add click effect for stickers
+        document.querySelectorAll('.sticker').forEach(sticker => {
+            sticker.addEventListener('click', function() {
+                this.style.transform = 'scale(1.2)';
+                this.style.transition = 'transform 0.3s';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 300);
+            });
+        });
+
+        // Initialize
+        window.onload = function() {
+            createFireworks();
+            
+            // Add some sparkle text periodically
+            setInterval(() => {
+                const sparkles = ['✨', '🎇', '🎆', '🪔', '💫'];
+                const randomSparkle = sparkles[Math.floor(Math.random() * sparkles.length)];
+                const tempElement = document.createElement('div');
+                tempElement.textContent = randomSparkle;
+                tempElement.style.position = 'fixed';
+                tempElement.style.left = Math.random() * 100 + 'vw';
+                tempElement.style.top = Math.random() * 100 + 'vh';
+                tempElement.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                tempElement.style.animation = 'float 2s ease-in-out forwards';
+                tempElement.style.pointerEvents = 'none';
+                document.body.appendChild(tempElement);
+                
+                setTimeout(() => {
+                    document.body.removeChild(tempElement);
+                }, 2000);
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
